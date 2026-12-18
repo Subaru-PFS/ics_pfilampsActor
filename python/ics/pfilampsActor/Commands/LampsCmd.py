@@ -80,8 +80,7 @@ class LampsCmd(object):
         self.fetchGen2State(cmd)
         domeShutter = self.actor.models['gen2'].keyVarDict['domeShutter'].valueList[0]
         if domeShutter != 'closed':
-            cmd.fail(f'text="dome shutter must be closed ({domeShutter}) to run lamps"')
-            return
+            cmd.warn(f'text="dome shutter is not closed ({domeShutter}); running lamps anyway"')
 
         lamps = []
         request = {}
@@ -242,10 +241,7 @@ class LampsCmd(object):
         self.fetchGen2State(cmd)
         domeShutter = self.actor.models['gen2'].keyVarDict['domeShutter'].valueList[0]
         if domeShutter != 'closed':
-            cmd.fail(f'text="dome shutter must be closed ({domeShutter})to run lamps"')
-            self.request = {}
-            self.requestTime = 0.0
-            return
+            cmd.warn(f'text="dome shutter is not closed ({domeShutter}); running lamps anyway"')
 
         cmdKeys = cmd.cmd.keywords
         noWait = 'noWait' in cmdKeys
